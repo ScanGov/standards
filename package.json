@@ -13,7 +13,7 @@
     "build-nocolor": "npm run concat:css && cross-env NODE_DISABLE_COLORS=1 npx @11ty/eleventy",
     "build-ghpages": "npm run concat:css && npx @11ty/eleventy --pathprefix=/scangov/",
     "concat:css": "cat public/css/code.css public/css/scangov.css public/assets/bootstrap/css/bootstrap.css public/assets/font-awesome/css/all.css > scripts/bundle.css",
-    "start": "npm run concat:css && node scripts/getcomponents.js && npx @11ty/eleventy --serve --quiet",
+    "start": "node scripts/getcomponents.js --local && npm run concat:css && npx @11ty/eleventy --serve --quiet",
     "debug": "npm run concat:css && cross-env DEBUG=Eleventy* npx @11ty/eleventy",
     "debugstart": "npm run concat:css && cross-env DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet"
   },
