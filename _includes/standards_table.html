@@ -13,6 +13,7 @@
     <td class="p-3 col-4" data-sort="{{ item.displayName }}">
       <div>
         <a href="/{{ item.key | slugify }}">{{ item.displayName | escape }}</a>
+        {% if item.wcag %}<span class="badge text-bg-secondary ms-1 wcag-badge">{% if item.wcag.related %}Related to {% endif %}WCAG {{ item.wcag.level }}</span>{% endif %}
       </div>
       <div>
         <span class="small">{{ item.description | escape }}</span>

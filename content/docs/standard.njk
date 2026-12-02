@@ -109,6 +109,25 @@ topics:
 </ul>
 {% endif %}
 
+{% if docpage.wcag %}
+<h2>WCAG level</h2>
+<p>
+  {% if docpage.wcag.related %}
+    This standard is related to a WCAG Level {{ docpage.wcag.level }} success criterion. The two overlap, but a page can fail this standard and still meet the criterion.
+  {% else %}
+    This standard tests a WCAG Level {{ docpage.wcag.level }} success criterion. Passing it is one part of meeting the criterion, not all of it.
+  {% endif %}
+  {% if docpage.wcag.version != "2.0" %}
+    New in WCAG {{ docpage.wcag.version }}, so it is not part of earlier versions.
+  {% endif %}
+</p>
+<ul>
+{% for criterion in docpage.wcag.criteria %}
+  <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/{{ criterion.id }}">{{ criterion.num }} {{ criterion.name | escape }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}
+
 {% if docpage.videos %}
 <h2>Demo</h2>
 {% for v in docpage.videos %}
