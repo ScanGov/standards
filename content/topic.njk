@@ -1,7 +1,7 @@
 ---
 layout: layouts/default.html
 date: 2025-04-28
-modified: 2025-04-29
+modified: 2026-12-06
 author: ScanGov
 compact: true
 topics:
@@ -33,4 +33,5 @@ eleventyComputed:
         </tbody>
     </table>
 </div>
+{% if topic == "accessibility" %}<p class="small"><a href="https://docs.scangov.org/wcag/">How ScanGov checks WCAG</a></p>{% endif %}
 {% include "standards-table-sort.html" %}
