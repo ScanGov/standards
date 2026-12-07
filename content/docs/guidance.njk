@@ -1,7 +1,7 @@
 ---
 layout: layouts/docs.html
 date: 2025-04-30
-modified: 2025-04-30
+modified: 2026-12-06
 author: ScanGov
 
 pagination:
@@ -53,6 +53,55 @@ topics:
   {{ guide.about.content | safe }}
 {% endif %}
 
+{% if guide.key == "wcag" %}
+<h2>Standards</h2>
+<p>ScanGov tests {{ wcagRules.rules.length }} WCAG rules with automated <a href="/accessibility/">standards</a>. Automated checks cover only part of WCAG, so test by hand too. Learn <a href="https://docs.scangov.org/wcag/">how WCAG versions and levels work in ScanGov</a>.</p>
+<div class="table-responsive">
+  <table class="table" data-sortable>
+    <caption class="visually-hidden">WCAG rules and the ScanGov standards that test them</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="text-nowrap">Rule <i class="fa-solid fa-sort sort-neutral"></i><i class="fa-solid fa-sort-up sort-asc"></i><i class="fa-solid fa-sort-down sort-desc"></i></th>
+        <th scope="col" class="text-nowrap">Level <i class="fa-solid fa-sort sort-neutral"></i><i class="fa-solid fa-sort-up sort-asc"></i><i class="fa-solid fa-sort-down sort-desc"></i></th>
+        <th scope="col" class="text-nowrap">Added in <i class="fa-solid fa-sort sort-neutral"></i><i class="fa-solid fa-sort-up sort-asc"></i><i class="fa-solid fa-sort-down sort-desc"></i></th>
+        <th scope="col" data-sort-method="none">Standards</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for rule in wcagRules.rules %}
+      <tr>
+        <td data-sort="{{ rule.sortKey }}"><a href="https://www.w3.org/WAI/WCAG22/Understanding/{{ rule.id }}">{{ rule.num }} {{ rule.name | escape }}</a></td>
+        <td>{{ rule.level }}</td>
+        <td class="text-nowrap" data-sort="{{ rule.version }}">WCAG {{ rule.version }}</td>
+        <td>
+          <ul class="small">
+            {% for item in rule.standards %}
+            <li><a href="/{{ item.key | slugify }}/">{{ item.displayName | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+      {% endfor %}
+      <tr>
+        <td data-sort="999999">Not a direct WCAG match</td>
+        <td data-sort="Z">-</td>
+        <td data-sort="9">-</td>
+        <td>
+          <ul class="small">
+            {% for item in guide.standards %}
+            {% set itemUrl = item.url.replace('https://standards.scangov.org', '') %}
+            {% if itemUrl.replace('/', '').toLowerCase() not in wcagRules.tested %}
+            <li><a href="{{ itemUrl }}">{{ item.displayName | escape }}</a></li>
+            {% endif %}
+            {% endfor %}
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
 <h2>Indicators</h2>
 <ul class="nav nav-pills filter small">
   {% for item in guide.topics %}
@@ -72,6 +121,8 @@ topics:
   </ul>
 {% endif %}
 
+{# WCAG has a standards table above instead of this list #}
+{% if guide.key != "wcag" %}
 <h2>Standards</h2>
 <ul>
   {% for item in guide.standards %}
@@ -80,3 +131,4 @@ topics:
     </li>
   {% endfor %}
 </ul>
+{% endif %}

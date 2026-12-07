@@ -6,8 +6,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
+    {# Search title and description. Standards that test a WCAG rule name it, because people search by rule number. The h1 and lead stay as they are. #}
+    {% set seoTitle = title %}
+    {% set seoDescription = description %}
+    {% if isStandard %}
+      {# The raw name: `title` is already escaped once, so "<dl>" would show as "&lt;dl&gt;" in search results #}
+      {% set seoTitle = docpage.displayName %}
+      {% set seoWcag = docpage.wcag %}
+      {% if seoWcag and not seoWcag.related %}
+        {% set seoRules = seoWcag.criteria[0].num ~ " " ~ seoWcag.criteria[0].name %}
+        {% if seoWcag.criteria[1] %}{% set seoRules = seoRules ~ " and " ~ seoWcag.criteria[1].num ~ " " ~ seoWcag.criteria[1].name %}{% endif %}
+        {% set seoTitle = seoTitle ~ " (WCAG " ~ (seoWcag.criteria | join(", ", "num")) ~ ")" %}
+        {% set seoDescription = docpage.description ~ " Tests WCAG " ~ seoRules ~ ", Level " ~ seoWcag.level ~ "." %}
+      {% endif %}
+    {% elif isGuidance and guide.key == "wcag" %}
+      {% set seoDescription = "See which Web Content Accessibility Guidelines (WCAG) rules ScanGov checks, with the level, version, and automated tests for each." %}
+    {% endif %}
     {% if description %}
-    <meta name="description" content="{{ description }}">
+    <meta name="description" content="{{ seoDescription }}">
     {% endif %}
     {% if author %}
     <meta name="author" content="{{ author }}">
@@ -22,12 +38,12 @@
     <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.url }}">
     <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url }}">
     <!-- Title -->
-    <title>{% if title %}{{ title }} - {% endif %}{{ site.title }}</title>
+    <title>{% if title %}{{ seoTitle }} - {% endif %}{{ site.title }}</title>
     <!-- Open Graph -->
     <meta property="og:site_name" content="{{ site.title }}">
     <meta property="og:type" content="{% if isStandard or isGuidance or isDoc %}article{% else %}website{% endif %}">
-    {% if title %}<meta property="og:title" content="{{ title }}">{% endif %}
-    {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+    {% if title %}<meta property="og:title" content="{{ seoTitle }}">{% endif %}
+    {% if description %}<meta property="og:description" content="{{ seoDescription }}">{% endif %}
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
     {% if ogImage %}
     <meta property="og:image" content="{{ site.url }}/assets/img/{{ ogImage }}">
