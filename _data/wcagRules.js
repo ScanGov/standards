@@ -1,6 +1,7 @@
 // Every WCAG success criterion that a standard tests directly, with the standards
 // that test it, for the table on /wcag/. Related (looser, hand-made) mappings are
-// left out. Built from the `wcag` field in the data repo's audits.json.
+// left out of the rules; `tested` lists the standards that are in, so the page can
+// put the rest in a row of their own. Built from the `wcag` field in the data repo's audits.json.
 import loadAudits from './audits.js';
 
 export default async function () {
@@ -21,5 +22,7 @@ export default async function () {
       }
     }
   }
-  return Object.values(rules).sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+  const sorted = Object.values(rules).sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+  const tested = sorted.flatMap((rule) => rule.standards.map((item) => item.key.toLowerCase()));
+  return { rules: sorted, tested };
 }
