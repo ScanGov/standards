@@ -11,9 +11,9 @@
   {% endfor %}
 {% endif %}
 {% if related_pages.length > 0 %}
-  <div class="alert alert-info small mt-4" role="alert">
+  <div class="alert alert-info small mt-4" role="note">
     <h2 class="mt-0">Related</h2>
-    <ul class="mb-0">
+    <ul class="mb-0 lh-lg">
       {% for related in related_pages %}
         {% if loop.index <= 5 %}
           {% if related.data.title != "Services" and "ScanGov" not in related.data.title %}
@@ -34,10 +34,10 @@
 {% endfor %}
 
 {% if shown_topics.length > 0 %}
-  <div class="alert alert-info small mt-4" role="alert">
+  <div class="alert alert-info small mt-4" role="note">
     <h2 class="mt-0">ScanGov</h2>
     <p>Grades/scores that use {{ title }}:</p>
-    <ul class="mb-0">
+    <ul class="mb-0 lh-lg">
       {% for topic in shown_topics %}
         <li>
           <a href="{{ topic.data.link }}">{{ topic.data.title }}</a>

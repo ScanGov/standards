@@ -162,9 +162,9 @@ topics:
 
 {% if siblings.length > 0 %}
 {% set catInfo = audits[docpage.topic] %}
-<div class="alert alert-info small mt-4" role="alert">
+<div class="alert alert-info small mt-4" role="note">
   <h2>Related</h2>
-  <ul>
+  <ul class="lh-lg">
     {% for item in siblings %}
     <li><a href="/{{ item.key | slugify }}">{{ item.displayName | escape }}</a></li>
     {% endfor %}

@@ -1,0 +1,7 @@
+{# The pages site search looks through. Sets documents for search-lunr.html (ScanGov/components), which is the same on every site. #}
+var documents = [{% for item in collections.all %}{% if item.data.title and item.data.sitemap != false and not item.data.hide %}{
+    "id": {{ loop.index0 }},
+    "url": "{{ site.url }}{{ item.url }}",
+    "title": "{{ item.data.title | replace('"', ' ') }}",
+    "body": "{{ item.data.description | replace('.', '. ') | replace('"', ' ') if item.data.description else '' }}"
+    }{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}];
