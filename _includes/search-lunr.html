@@ -1,66 +1,146 @@
+{#
+  Site search with Lunr, the same on every site that searches its own pages
+  (scangov-com, docs, standards). Each site lists its pages in its own
+  search-index.html, which sets `documents`. Results show in
+  #lunrsearchresults (jumbotron-default.html). The words come from the
+  catalog; see the messages skill in ScanGov/skills.
+#}
+{%- from "message-words.html" import words -%}
 <script src="/js/lunr.js"></script>
-<i class="fa-solid fa-signs-post d-none" aria-hidden="true"></i>
-
-<form onSubmit="return lunr_search(document.getElementById('lunrsearch').value);" class="needs-validation search-form" novalidate>
-    <div class="mb-0">
-        <label for="lunrsearch" class="form-label visually-hidden">Search ScanGov Standards</label>
-        <div class="input-group input-group-lg">
-            <input type="text" class="form-control shadow" id="lunrsearch" name="q" maxlength="255" value="" placeholder="search ScanGov Standards" required>
-            <button type="submit" class="btn btn-primary">Go</button>
-            <div class="invalid-feedback">
-                Please enter a search term.
-            </div>
-        </div>
-    </div>
+<form id="lunrsearch-form" class="search-form" novalidate>
+  <label for="lunrsearch" class="form-label visually-hidden">Search {{ site.title }}</label>
+  <div class="input-group input-group-lg has-validation">
+    <input type="text" class="form-control shadow" id="lunrsearch" name="q" maxlength="255" value="" placeholder="Search {{ site.title }}" required>
+    <button type="submit" class="btn btn-primary">Go</button>
+    <div id="lunrsearch-error" class="invalid-feedback">{{ words(messages.entries["search.term.empty"].text) }}</div>
+  </div>
 </form>
-
-
+<template id="lunrsearch-empty">{% set msgKey = "search.results.empty" %}{% include "message.html" %}{% set msgKey = "" %}</template>
 <script>
-var documents = [{% for item in collections.all %}{% if item.data.title and item.data.sitemap != false and not item.data.hide %}{
-    "id": {{ loop.index0 }},
-    "url": "{{ site.url }}{{ item.url }}",
-    "title": "{{ item.data.title | replace('"', ' ') }}",
-    "body": "{{ item.data.description | replace('.', '. ') | replace('"', ' ') if item.data.description else '' }}"
-    }{% if not loop.last %}, {% endif %}{% endif %}{% endfor %}];
+(function () {
+  {% include "search-index.html" %}
 
-var idx = lunr(function () {
-    this.ref('id')
-    this.field('title')
-    this.field('body')
-
-    documents.forEach(function (doc) {
-        this.add(doc)
-    }, this)
-});
-function lunr_search(term) {
-    document.getElementById('lunrsearchresults').innerHTML = '<div id="search-child"></div>';
-    if(term) {
-        document.getElementById('lunrsearchresults').innerHTML = "<p class='border-bottom pb-3 mb-4'>Search results for: <span class='text-body-secondary'>" + term + "</span></p>" + document.getElementById('lunrsearchresults').innerHTML;
-        var results = idx.search(term);
-        if(results.length>0){
-            for (var i = 0; i < results.length; i++) {
-                var ref = results[i]['ref'];
-                var url = documents[ref]['url'];
-                var title = documents[ref]['title'];
-                var body = documents[ref]['body'].substring(0,160)+(documents[ref]['body'].length>=160?'...':'');
-                document.getElementById('search-child').innerHTML += `
-                        <div class="mb-4">
-                            <a href="${url}"><h2 class="h4">${title}</h2></a>
-                            <p class="mb-0 small text-body-secondary">${body}</p>
-                        </div>
-                            `;
-            }
-        } else {
-            document.getElementById('search-child').innerHTML = "<div class='alert alert-info' role='alert'><svg class='fa-solid fa-signs-post me-2' aria-hidden='true'><use href='#fas-fa-signs-post' xlink:href='#fas-fa-signs-post'></use></svg>We're sorry, we couldn't find anything related to your search. Try again or <a href='/site-index'>visit the site index</a> to browse all pages.</div>";
-        }
+  // Titles and descriptions come HTML-encoded, some twice (&amp;#39;). A
+  // textarea decodes them as plain text, so nothing in them runs as markup.
+  var decoder = document.createElement('textarea');
+  function decode(text) {
+    for (var i = 0; i < 3 && /&(#\d+|#x[0-9a-f]+|[a-z]+);/i.test(text); i++) {
+      decoder.innerHTML = text;
+      text = decoder.value;
     }
-    return false;
-}
+    return text;
+  }
 
-const params = new URLSearchParams(location.search);
-if (params.has('q')) {
-    const q = decodeURI(params.get('q'));
-    lunr_search(q);
-    document.getElementById('lunrsearch').value = q;
-}
+  var byId = {};
+  documents.forEach(function (doc) {
+    doc.title = decode(doc.title);
+    doc.body = decode(doc.body);
+    byId[doc.id] = doc;
+  });
+
+  var idx = lunr(function () {
+    this.ref('id');
+    this.field('title');
+    this.field('body');
+    documents.forEach(function (doc) { this.add(doc); }, this);
+  });
+
+  var form = document.getElementById('lunrsearch-form');
+  var input = document.getElementById('lunrsearch');
+  var results, status;
+
+  // One live region, made once, so the "no results" message is announced.
+  function setup() {
+    results = document.getElementById('lunrsearchresults');
+    if (!results) return false;
+    status = document.createElement('div');
+    status.setAttribute('role', 'status');
+    results.appendChild(status);
+    return true;
+  }
+
+  function showFieldError(show) {
+    input.classList.toggle('is-invalid', show);
+    if (show) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', 'lunrsearch-error');
+      input.focus();
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+  }
+
+  function search(term) {
+    if (!results && !setup()) return;
+    Array.prototype.slice.call(results.children).forEach(function (child) {
+      if (child !== status) child.remove();
+    });
+    status.replaceChildren();
+
+    var heading = document.createElement('p');
+    heading.className = 'border-bottom pb-3 mb-4';
+    heading.append('Search results for: ');
+    var shown = document.createElement('span');
+    shown.className = 'text-body-secondary';
+    shown.textContent = term;
+    heading.appendChild(shown);
+    results.insertBefore(heading, status);
+
+    var found = idx.search(term);
+    if (!found.length) {
+      // The term goes in with textContent, never innerHTML.
+      var empty = document.getElementById('lunrsearch-empty').content.cloneNode(true);
+      var walker = document.createTreeWalker(empty, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        if (walker.currentNode.nodeValue.indexOf('{term}') !== -1) {
+          walker.currentNode.nodeValue = walker.currentNode.nodeValue.replace('{term}', term);
+        }
+      }
+      status.appendChild(empty);
+      return;
+    }
+
+    found.forEach(function (hit) {
+      var doc = byId[hit.ref];
+      if (!doc) return;
+      var item = document.createElement('div');
+      item.className = 'mb-4';
+      var link = document.createElement('a');
+      link.href = doc.url;
+      var title = document.createElement('h2');
+      title.className = 'h4';
+      title.textContent = doc.title;
+      link.appendChild(title);
+      var body = document.createElement('p');
+      body.className = 'mb-0 small text-body-secondary';
+      body.textContent = doc.body.length > 160 ? doc.body.substring(0, 160) + '...' : doc.body;
+      item.append(link, body);
+      results.appendChild(item);
+    });
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var term = input.value.trim();
+    if (!term) {
+      showFieldError(true);
+      return;
+    }
+    showFieldError(false);
+    search(term);
+  });
+
+  input.addEventListener('input', function () {
+    if (input.value.trim()) showFieldError(false);
+  });
+
+  // A link to /?q=term runs the search once the page has loaded.
+  document.addEventListener('DOMContentLoaded', function () {
+    var q = (new URLSearchParams(location.search).get('q') || '').trim();
+    if (!q) return;
+    input.value = q;
+    search(q);
+  });
+})();
 </script>
