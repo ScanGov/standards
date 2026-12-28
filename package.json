@@ -15,7 +15,9 @@
     "concat:css": "cat public/css/code.css public/css/scangov.css public/assets/bootstrap/css/bootstrap.css public/assets/font-awesome/css/all.css > scripts/bundle.css",
     "start": "node scripts/getcomponents.js --local && npm run concat:css && npx @11ty/eleventy --serve --quiet",
     "debug": "npm run concat:css && cross-env DEBUG=Eleventy* npx @11ty/eleventy",
-    "debugstart": "npm run concat:css && cross-env DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet"
+    "debugstart": "npm run concat:css && cross-env DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
+    "serve": "node scripts/serve-site.mjs",
+    "a11y": "ramp-check"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.1-alpha.4",
@@ -23,10 +25,12 @@
     "@11ty/eleventy-navigation": "^1.0.5",
     "@11ty/eleventy-plugin-rss": "^3.0.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+    "@playwright/test": "1.63.0",
     "cross-env": "^10.1.0",
     "csv-parse": "^7.0.2",
     "follow-redirects": "^1.15.6",
     "luxon": "^3.5.0",
+    "ramp-check": "github:Mayor-s-Office-of-Innovation/ramp-check#ca23f40",
     "readline-sync": "^1.4.10",
     "zod": "^4.4.3",
     "zod-validation-error": "^5.0.0"
