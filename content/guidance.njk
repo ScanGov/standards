@@ -17,9 +17,9 @@ topics:
       <caption class="visually-hidden">Indicators, guidance, and related standards</caption>
       <thead>
         <tr>
-          <th scope="col" class="p-3">Indicators <a href="https://docs.scangov.org/indicators"><i class="fa-solid fa-circle-question" aria-label="Indicators"></i></a></th>
+          <th scope="col" class="p-3">Indicators <a href="https://docs.scangov.org/indicators" aria-label="About indicators"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></a></th>
           <th scope="col" class="p-3">Guidance</th>
-          <th scope="col" class="p-3">Standards <a href="https://standards.scangov.org/"><i class="fa-solid fa-circle-question" aria-label="Standards"></i></a></th>
+          <th scope="col" class="p-3">Standards <a href="https://standards.scangov.org/" aria-label="About standards"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></a></th>
         </tr>
       </thead>
       <tbody>
@@ -29,8 +29,8 @@ topics:
             <div class="d-flex flex-wrap">
               {% for key, audit in audits | dictsort %}
                 {% if key in item.topics %}
-                  <a href="{{ audits[key].url }}" class="icon-link d-inline-flex align-items-start mb-1 me-1 text-decoration-none">
-                    <i class="fa-solid fa-{{ audits[key].icon }} me-2 mb-2" title="{{ audits[key].displayName }}"></i>
+                  <a href="{{ audits[key].url }}" class="icon-link d-inline-flex align-items-start mb-1 me-1 text-decoration-none" aria-label="{{ audits[key].displayName }}" title="{{ audits[key].displayName }}">
+                    <i class="fa-solid fa-{{ audits[key].icon }} me-2 mb-2" aria-hidden="true"></i>
                   </a>
                 {% endif %}
               {% endfor %}

@@ -137,3 +137,6 @@ dist
 # Claude Code local/generated content
 .claude/
 docs/plans/
+
+# Accessibility audit reports (ramp-check)
+ramp-check-report/
