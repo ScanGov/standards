@@ -7,27 +7,28 @@ permalink: "{{ redirect.from }}"
 eleventyExcludeFromCollections: true
 redirects:
     - from: /guidance/aifriendly/
-      to: /guidance/botfriendly/
+      to: /guidance/botability/
     - from: /guidance/seo/
-      to: /guidance/botfriendly/
+      to: /guidance/botability/
     - from: /guidance/content/
       to: /guidance/usability/
     - from: /aifriendly/
-      to: /botfriendly/
+      to: /botability/
     - from: /seo/
-      to: /botfriendly/
+      to: /botability/
     - from: /content/
       to: /usability/
 ---
+{%- set dest = redirect.to if redirect.to.indexOf("http") == 0 else site.url + redirect.to -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="refresh" content="0; url={{ redirect.to }}">
-    <link rel="canonical" href="{{ redirect.to }}">
+    <meta http-equiv="refresh" content="0; url={{ dest }}">
+    <link rel="canonical" href="{{ dest }}">
     <title>Redirecting&hellip;</title>
 </head>
 <body>
-    <p>This page has moved. <a href="{{ redirect.to }}">Click here</a> if you are not redirected.</p>
+    <p>This page has moved. <a href="{{ dest }}">Click here</a> if you are not redirected.</p>
 </body>
 </html>

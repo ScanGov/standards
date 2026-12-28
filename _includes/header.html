@@ -34,9 +34,11 @@
     <meta name="google-site-verification" content="{{ id }}">
     {% endfor %}
     <meta property="og:locale" content="en_US">
+    {% if page.url != "/404.html" %}
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
     <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.url }}">
     <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url }}">
+    {% endif %}
     <!-- Title -->
     <title>{% if title %}{{ seoTitle }} - {% endif %}{{ site.title }}</title>
     <!-- Open Graph -->
