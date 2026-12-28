@@ -1,7 +1,7 @@
 ---
 layout: layouts/docs.html
 date: 2025-04-30
-modified: 2026-12-06
+modified: 2026-12-28
 author: ScanGov
 
 pagination:
@@ -55,7 +55,7 @@ topics:
 
 {% if guide.key == "wcag" %}
 <h2>Standards</h2>
-<p>ScanGov tests {{ wcagRules.rules.length }} WCAG rules with automated <a href="/accessibility/">standards</a>. Automated checks cover only part of WCAG, so test by hand too. Learn <a href="https://docs.scangov.org/wcag/">how WCAG versions and levels work in ScanGov</a>.</p>
+<p>ScanGov tests {{ wcagRules.rules.length }} {% abbr "WCAG" %} rules with automated <a href="/accessibility/">standards</a>. Automated checks cover only part of WCAG, so test by hand too. Learn <a href="https://docs.scangov.org/wcag/">how WCAG versions and levels work in ScanGov</a>.</p>
 <div class="table-responsive">
   <table class="table" data-sortable>
     <caption class="visually-hidden">WCAG rules and the ScanGov standards that test them</caption>

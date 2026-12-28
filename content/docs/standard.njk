@@ -1,7 +1,7 @@
 ---
 layout: layouts/docs.html
 date: 2025-02-01
-modified: 2026-12-06
+modified: 2026-12-28
 author: ScanGov
 
 pagination:
@@ -115,7 +115,7 @@ topics:
 {% endif %}
 
 {% if docpage.wcag %}
-<h2>WCAG level</h2>
+<h2>{% abbr "WCAG" %} level</h2>
 <p>
   {% if docpage.wcag.related %}
     This standard is related to a WCAG Level {{ docpage.wcag.level }} success criterion. The two overlap, but a page can fail this standard and still meet the criterion.

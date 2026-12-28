@@ -16,10 +16,13 @@ import CleanCSS from "clean-css";
 import htmlmin from "html-minifier-terser";
 import * as fs from 'fs';
 import { execSync } from "child_process";
+import plainLanguage from './_config/plain-language.js'
 
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function (eleventyConfig) {
+  // {% abbr %} and {% term %} shortcodes (WCAG 3.1.3, 3.1.4)
+  eleventyConfig.addPlugin(plainLanguage)
   let auditsFile = 'https://github.com/ScanGov/data/raw/refs/heads/main/standards/audits.json';
   const audits = await getData(auditsFile, true);
 
