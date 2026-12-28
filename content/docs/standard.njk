@@ -88,6 +88,11 @@ topics:
   {{ docpage.sections.code.content | safe }}
 {% endif %}
 
+{% if docpage.shortName %}
+<h2>Short name</h2>
+<p>Issue tables and lists show this standard as {{ docpage.shortName | escape }}.</p>
+{% endif %}
+
 <h2>Error</h2>
 <p><a href="https://scangov.com">ScanGov</a> messaging when a site fails a standard:</p>
 
