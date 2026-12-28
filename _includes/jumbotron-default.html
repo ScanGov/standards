@@ -2,6 +2,7 @@
   <div class="container">
     <div class="row">
       <div class="col-12">
+        {% include "breadcrumb-default.html" %}
         {% if title %}<h1 class="display-{% if compact %}6{% else %}5{% endif %}">{{ title | safe }}</h1>{% endif %}
         {% if not search and not hideDescription %}
           {% if descriptionHtml %}

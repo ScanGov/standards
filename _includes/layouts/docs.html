@@ -10,22 +10,13 @@
         <div class="col-12 col-md-8">
           <div id="post">
             {% if isStandard %}
-            <nav aria-label="Breadcrumb" class="breadcrumb-default mb-3">
-              <ol class="breadcrumb small font-monospace">
-                <li class="breadcrumb-item"><a href="/">Standards</a></li>
-                <li class="breadcrumb-item"><a href="/{{ docpage.topic }}/">{{ docpage.topicDisplayName }}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{ docpage.displayName }}</li>
-              </ol>
-            </nav>
+              {% set breadcrumbParent = [{ url: "/" + docpage.topic + "/", title: docpage.topicDisplayName }] %}
+              {% set breadcrumbCurrent = docpage.displayName %}
+            {% elif isGuidance %}
+              {% set breadcrumbParent = [{ url: "/guidance/", title: "Guidance" }] %}
+              {% set breadcrumbCurrent = guide.displayName %}
             {% endif %}
-            {% if isGuidance %}
-            <nav aria-label="Breadcrumb" class="breadcrumb-default mb-3">
-              <ol class="breadcrumb small font-monospace">
-                <li class="breadcrumb-item"><a href="/guidance/">Guidance</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{ guide.displayName }}</li>
-              </ol>
-            </nav>
-            {% endif %}
+            {% include "breadcrumb-default.html" %}
             {% if title %}<h1 class="pb-2">{{ title | safe }}</h1>{% endif %}
             {% if description %}<p class="lead fs-4 pb-3 mb-4 border-bottom">{{ description | safe }}</p>{% endif %}
             {% include "actions.html" %}
