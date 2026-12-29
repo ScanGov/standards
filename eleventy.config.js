@@ -116,6 +116,18 @@ export default async function (eleventyConfig) {
     return new Date().toISOString()
   })
 
+  // YouTube embed via lite-youtube-embed (public/js/lite-yt-embed.js,
+  // public/css/lite-yt-embed.css), the same as docs and scangov-com: a poster
+  // image and a labelled play button on load, YouTube's iframe only after the
+  // click, so accessibility audits see one button instead of YouTube's
+  // player internals.
+  //   {% youtube id, title, "ratio ratio-16x9 border" %}
+  eleventyConfig.addShortcode('youtube', (id, title, classes = '') => {
+    const attr = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const wrapper = classes ? ` class="${attr(classes)}"` : '';
+    return `<link rel="stylesheet" href="/css/lite-yt-embed.css"><div${wrapper}><lite-youtube videoid="${attr(id)}" playlabel="Play: ${attr(title)}" params="modestbranding=1&amp;rel=0"></lite-youtube></div><script type="module" src="/js/lite-yt-embed.js"></script>`;
+  });
+
   eleventyConfig.addShortcode('thisYear', () => {
     return new Date().getFullYear();
   })

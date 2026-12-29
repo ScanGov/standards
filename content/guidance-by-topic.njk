@@ -30,9 +30,9 @@ eleventyComputed:
       <caption class="visually-hidden">{{ audits[topic].displayName }} indicators, guidance, and related standards</caption>
       <thead>
         <tr>
-          <th scope="col" class="p-3">Indicators <a href="https://docs.scangov.org/indicators" aria-label="About indicators"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></a></th>
-          <th scope="col" class="p-3">Guidance</th>
-          <th scope="col" class="p-3">Standards <a href="https://standards.scangov.org/" aria-label="About standards"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></a></th>
+          <th scope="col" class="p-2 p-sm-3">Indicators <a href="https://docs.scangov.org/indicators" aria-label="About indicators"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></a></th>
+          <th scope="col" class="p-2 p-sm-3">Guidance</th>
+          <th scope="col" class="p-2 p-sm-3">Standards <a href="https://standards.scangov.org/" aria-label="About standards"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></a></th>
         </tr>
       </thead>
       <tbody>
@@ -46,18 +46,18 @@ eleventyComputed:
           {% endfor %}
           {% if showGuidanceRow %}
           <tr>
-            <td class="p-3 col-2">
+            <td class="p-2 p-sm-3 col-2">
               <div class="d-flex flex-wrap">
                 {% for key, audit in audits | dictsort %}
                 {% if key in item.topics %}
-                  <a href="{{ audits[key].url }}" class="icon-link d-inline-flex align-items-start mb-1 me-1 text-decoration-none">
-                    <i class="fa-solid fa-{{ audits[key].icon }} me-2 mb-2" title="{{ audits[key].displayName }}"></i>
+                  <a href="{{ audits[key].url }}" class="icon-link d-inline-flex align-items-start mb-1 me-1 text-decoration-none" aria-label="{{ audits[key].displayName }}" title="{{ audits[key].displayName }}">
+                    <i class="fa-solid fa-{{ audits[key].icon }} me-2 mb-2" aria-hidden="true"></i>
                   </a>
                 {% endif %}
               {% endfor %}
               </div>
             </td>
-            <td class="p-3 col-7">
+            <td class="p-2 p-sm-3 col-7">
               <div>
                 <a href="/{{ item.key | slugify }}">{{ item.displayName }}</a>
               </div>
@@ -65,7 +65,7 @@ eleventyComputed:
                 <span class="small">{{ item.description | escape }}</span>
               </div>
             </td>
-            <td class="p-3 w-30">
+            <td class="p-2 p-sm-3 w-30">
               <ul class="small">
                 {% for standard in item.standards %}
                   <li><a href="{{ standard.url }}">{{ standard.displayName }}</a></li>
