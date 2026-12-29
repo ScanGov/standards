@@ -136,11 +136,9 @@ topics:
 {% if docpage.videos %}
 <h2>Demo</h2>
 {% for v in docpage.videos %}
-<div class="ratio ratio-16x9 border mb-3">
-  <iframe src="https://www.youtube.com/embed/{{ v.id }}?modestbranding=1&rel=0"
-          title="{{ v.title }} demo"
-          allowfullscreen></iframe>
-</div>
+{% youtube v.id, v.title + " demo", "border mb-3" %}
+{% set transcriptId = v.id %}{% set transcriptLevel = 3 %}
+<div class="mb-4">{% include "transcript.html" %}</div>
 {% endfor %}
 {% endif %}
 
