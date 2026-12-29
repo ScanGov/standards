@@ -1054,6 +1054,68 @@ td ol > li + li {
     }
 }
 
+/* Transitions run only when the reader has not asked for less motion
+   (WCAG 2.3.3). The reduce block above still stops Bootstrap's own. */
+@media (prefers-reduced-motion: no-preference) {
+    .btn {
+        transition: filter 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feedback {
+        transition: opacity 0.25s ease, visibility 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-pills .nav-link {
+        transition: filter 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-tabs.filter .nav-link {
+        transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-tabs.topnav .nav-link {
+        transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .dropdown-toggle svg {
+        transition: 0.15s color;
+    }
+
+    .card {
+        transition: filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:has(.stretched-link) {
+        transition: border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .card-hover {
+        transition: filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-control {
+        transition: filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    svg#report-map a,
+    svg.report-map a,
+    svg#map a {
+        transition: 0.5s filter;
+    }
+
+    .sg-map-county {
+        transition: filter .2s;
+    }
+
+    .sg-map-issue path {
+        transition: filter .2s;
+    }
+
+    .sg-map-dot {
+        transition: r .15s;
+    }
+}
+
 /* High contrast mode (WCAG 1.4.11) */
 @media (forced-colors: active) {
     * {
@@ -1301,7 +1363,6 @@ a:hover {
     box-shadow: var(--bs-shadow);
     cursor: pointer;
     text-decoration: none;
-    transition: filter 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .btn-sm {
@@ -1428,7 +1489,6 @@ a:hover {
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-    transition: opacity 0.25s ease, visibility 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
 }
 
 .feedback.feedback-right {
@@ -1479,7 +1539,6 @@ a:hover {
     color: var(--bs-body-color);
     background-color: var(--bs-body-bg);
     box-shadow: var(--bs-shadow);
-    transition: filter 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     /* 44px tall, small text included (AAA 2.5.5) */
     padding-top: 0.6875rem;
     padding-bottom: 0.6875rem;
@@ -1603,7 +1662,6 @@ a:hover {
     padding-top: 0.6875rem;
     padding-bottom: 0.6875rem;
     margin-bottom: 0;
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .nav-tabs.filter .nav-link:not(.active):hover {
@@ -1651,7 +1709,6 @@ a:hover {
     padding-bottom: 0.75rem;
     margin-bottom: 0;
     color: var(--bs-body-color);
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .nav-tabs.topnav .nav-link:not(.active):hover {
@@ -1845,7 +1902,6 @@ th.sortable {
 
 .dropdown-toggle svg {
     color: var(--bs-btn-color);
-    transition: 0.15s color;
 }
 
 .dropdown-toggle:hover svg,
@@ -1951,7 +2007,6 @@ code.language-plaintext {
 .card {
     border: 1px solid var(--bs-border-color);
     width: 100%;
-    transition: filter 0.25s ease, box-shadow 0.25s ease;
 }
 
 
@@ -1974,7 +2029,6 @@ a.card {
 .card:has(.stretched-link) {
     border-color: var(--bs-border-color);
     box-shadow: var(--bs-shadow);
-    transition: border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 .card:has(.stretched-link):not(.text-bg-success):not(.text-bg-warning):not(.text-bg-danger):hover {
@@ -1996,10 +2050,6 @@ a.card {
 .card-header>a,
 .card-header>a>svg {
     color: inherit;
-}
-
-.card-hover {
-    transition: filter 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card-hover:hover {
@@ -2215,7 +2265,6 @@ td form input[type="submit"] {
     color: var(--bs-body-color);
     border: 1px solid var(--bs-border-color);
     box-shadow: var(--bs-shadow);
-    transition: filter 0.25s ease, box-shadow 0.25s ease;
 }
 
 .form-control:hover {
@@ -3687,12 +3736,6 @@ svg.report-map {
     max-width: 85%;
 }
 
-svg#report-map a,
-svg.report-map a,
-svg#map a {
-    transition: 0.5s filter;
-}
-
 svg#report-map a:hover,
 svg.report-map a:hover,
 svg#map a:hover {
@@ -4556,7 +4599,6 @@ blockquote .lead {
   stroke: var(--bs-body-bg);
   stroke-width: .5;
   stroke-linejoin: round;
-  transition: filter .2s;
   forced-color-adjust: none;
   print-color-adjust: exact;
 }
@@ -4608,7 +4650,6 @@ blockquote .lead {
   stroke: var(--bs-body-bg);
   stroke-width: .5;
   stroke-linejoin: round;
-  transition: filter .2s;
   forced-color-adjust: none;
   print-color-adjust: exact;
 }
@@ -4668,7 +4709,6 @@ blockquote .lead {
 .sg-map-dot {
   stroke: var(--bs-body-bg);
   stroke-width: 1.5;
-  transition: r .15s;
   forced-color-adjust: none;
   print-color-adjust: exact;
 }
